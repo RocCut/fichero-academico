@@ -1,13 +1,60 @@
 package com.roccut.fichero;
 
+import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
-public record Ficha(
-    Long id,
-    String autor,
-    String obra,
-    String materia,
-    String concepto,
-    String cita,
-    List<String> etiquetas
-) {}
+@Entity
+@Table(name = "fichas")
+public class Ficha {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String autor;
+    private String obra;
+    private String materia;
+    private String concepto;
+
+    @Column(columnDefinition = "TEXT")
+    private String cita;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "ficha_etiquetas", joinColumns = @JoinColumn(name = "ficha_id"))
+    @Column(name = "etiqueta")
+    private List<String> etiquetas = new ArrayList<>();
+
+    public Ficha() {
+    }
+
+    public Ficha(String autor, String obra, String materia, String concepto, String cita, List<String> etiquetas) {
+        this.autor = autor;
+        this.obra = obra;
+        this.materia = materia;
+        this.concepto = concepto;
+        this.cita = cita;
+        this.etiquetas = etiquetas != null ? etiquetas : new ArrayList<>();
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getAutor() { return autor; }
+    public void setAutor(String autor) { this.autor = autor; }
+
+    public String getObra() { return obra; }
+    public void setObra(String obra) { this.obra = obra; }
+
+    public String getMateria() { return materia; }
+    public void setMateria(String materia) { this.materia = materia; }
+
+    public String getConcepto() { return concepto; }
+    public void setConcepto(String concepto) { this.concepto = concepto; }
+
+    public String getCita() { return cita; }
+    public void setCita(String cita) { this.cita = cita; }
+
+    public List<String> getEtiquetas() { return etiquetas; }
+    public void setEtiquetas(List<String> etiquetas) { this.etiquetas = etiquetas; }
+}
