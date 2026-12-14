@@ -26,19 +26,19 @@ public class Ficha {
     private List<String> etiquetas = new ArrayList<>();
 
     @Column(nullable = false, columnDefinition = "boolean default false")
-    private boolean protegida = false;
+    private Boolean protegida = false;
 
     public Ficha() {
     }
 
-    public Ficha(String autor, String obra, String materia, String concepto, String cita, List<String> etiquetas, boolean protegida) {
+    public Ficha(String autor, String obra, String materia, String concepto, String cita, List<String> etiquetas, Boolean protegida) {
         this.autor = autor;
         this.obra = obra;
         this.materia = materia;
         this.concepto = concepto;
         this.cita = cita;
         this.etiquetas = etiquetas != null ? etiquetas : new ArrayList<>();
-        this.protegida = protegida;
+        this.protegida = protegida != null ? protegida : false;
     }
 
     public Long getId() { return id; }
@@ -62,6 +62,6 @@ public class Ficha {
     public List<String> getEtiquetas() { return etiquetas; }
     public void setEtiquetas(List<String> etiquetas) { this.etiquetas = etiquetas; }
 
-    public boolean isProtegida() { return protegida; }
-    public void setProtegida(boolean protegida) { this.protegida = protegida; }
+    public boolean isProtegida() { return Boolean.TRUE.equals(this.protegida); }
+    public void setProtegida(Boolean protegida) { this.protegida = protegida != null ? protegida : false; }
 }
